@@ -1,10 +1,4 @@
-python : test_agregar (test_tareas.TestTareas.test_agregar) ... ok
-En línea: 1 Carácter: 46
-+ ... t stash -q; python -m unittest discover -s tests -v > evidencias\04_p ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (test_agregar (t...agregar) ... ok:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
+test_agregar (test_tareas.TestTareas.test_agregar) ... ok
 test_titulo_vacio (test_tareas.TestTareas.test_titulo_vacio) ... ok
 
 ----------------------------------------------------------------------
