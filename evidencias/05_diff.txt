@@ -1,0 +1,98 @@
+﻿diff --git a/tareas.py b/tareas.py
+index 177200b..33082d2 100644
+--- a/tareas.py
++++ b/tareas.py
+@@ -1,11 +1,25 @@
+-def agregar(tareas, titulo):
++PRIORIDADES = ("alta", "media", "baja")
++
++
++def validar_prioridad(prioridad):
++    if prioridad not in PRIORIDADES:
++        raise ValueError(f"Prioridad inv├ílida: {prioridad!r}")
++
++
++def agregar(tareas, titulo, prioridad="media"):
+     titulo = titulo.strip()
+     if not titulo:
+         raise ValueError("T├¡tulo obligatorio")
+-    tarea = {"id": len(tareas) + 1, "titulo": titulo}
++    validar_prioridad(prioridad)
++    tarea = {"id": len(tareas) + 1, "titulo": titulo, "prioridad": prioridad}
+     tareas.append(tarea)
+     return tarea
+ 
+ 
++def filtrar_por_prioridad(tareas, prioridad):
++    validar_prioridad(prioridad)
++    return [t for t in tareas if t.get("prioridad", "media") == prioridad]
++
++
+ def pendientes(tareas):
+     return list(tareas)
+diff --git a/tests/test_tareas.py b/tests/test_tareas.py
+index 8c8492c..2cf7b6b 100644
+--- a/tests/test_tareas.py
++++ b/tests/test_tareas.py
+@@ -1,5 +1,5 @@
+ import unittest
+-from tareas import agregar, pendientes
++from tareas import agregar, filtrar_por_prioridad, pendientes
+ 
+ class TestTareas(unittest.TestCase):
+     def test_agregar(self):
+@@ -9,5 +9,54 @@ class TestTareas(unittest.TestCase):
+         with self.assertRaises(ValueError):
+             agregar([], "   ")
+ 
++    def test_prioridad_por_defecto_media(self):
++        tarea = agregar([], "Leer")
++        self.assertEqual(tarea["prioridad"], "media")
++
++    def test_prioridad_explicita(self):
++        tarea = agregar([], "Leer", "alta")
++        self.assertEqual(tarea["prioridad"], "alta")
++
++    def test_prioridad_invalida(self):
++        with self.assertRaises(ValueError):
++            agregar([], "Leer", "urgente")
++        with self.assertRaises(ValueError):
++            agregar([], "Leer", 1)
++
++    def test_prioridad_invalida_no_modifica_lista(self):
++        tareas = []
++        with self.assertRaises(ValueError):
++            agregar(tareas, "Leer", "urgente")
++        self.assertEqual(tareas, [])
++
++    def test_filtrar_por_prioridad(self):
++        tareas = []
++        agregar(tareas, "A", "alta")
++        agregar(tareas, "B", "media")
++        agregar(tareas, "C", "alta")
++        resultado = filtrar_por_prioridad(tareas, "alta")
++        self.assertEqual([t["titulo"] for t in resultado], ["A", "C"])
++        self.assertEqual(len(tareas), 3)
++
++    def test_filtrar_sin_coincidencias(self):
++        tareas = []
++        agregar(tareas, "A", "alta")
++        self.assertEqual(filtrar_por_prioridad(tareas, "baja"), [])
++
++    def test_filtrar_prioridad_invalida(self):
++        with self.assertRaises(ValueError):
++            filtrar_por_prioridad([], "urgente")
++
++    def test_pendientes_devuelve_copia(self):
++        tareas = [{"id": 1}]
++        copia = pendientes(tareas)
++        copia.append({"id": 2})
++        self.assertEqual(len(tareas), 1)
++
++    def test_ids_incrementales(self):
++        tareas = []
++        agregar(tareas, "A")
++        self.assertEqual(agregar(tareas, "B")["id"], 2)
++
+ if __name__ == "__main__":
+     unittest.main()
