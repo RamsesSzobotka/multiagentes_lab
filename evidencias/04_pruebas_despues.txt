@@ -1,10 +1,4 @@
-python : test_agregar (test_tareas.TestTareas.test_agregar) ... ok
-En línea: 1 Carácter: 32
-+ ... NG='utf-8'; python -m unittest discover -s tests -v > evidencias\04_p ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (test_agregar (t...agregar) ... ok:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
+test_agregar (test_tareas.TestTareas.test_agregar) ... ok
 test_filtrar_por_prioridad (test_tareas.TestTareas.test_filtrar_por_prioridad) ... ok
 test_filtrar_prioridad_invalida (test_tareas.TestTareas.test_filtrar_prioridad_invalida) ... ok
 test_filtrar_sin_coincidencias (test_tareas.TestTareas.test_filtrar_sin_coincidencias) ... ok
